@@ -21,6 +21,7 @@ def generate_launch_description():
         default_rviz = str(Path(ws_dir) / "src" / "robo_driver_description" / "config" / "view_robot.rviz")
     else:
         # Fallback if env var isn't set (works with normal non-symlink colcon builds)
+        print("Unable to load rviz config.")
         default_rviz = ""
 
     rviz_config_arg = DeclareLaunchArgument(
