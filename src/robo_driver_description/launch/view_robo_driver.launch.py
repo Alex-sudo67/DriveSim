@@ -15,19 +15,12 @@ from launch_ros.substitutions import FindPackageShare
 def generate_launch_description():
     pkg_share = FindPackageShare("robo_driver_description")
     xacro_file = PathJoinSubstitution([pkg_share, "urdf", "robo_driver.urdf.xacro"])
-
-    ws_dir = os.environ.get("ROBO_DRIVER_WS")
-    if ws_dir:
-        default_rviz = str(Path(ws_dir) / "src" / "robo_driver_description" / "config" / "view_robot.rviz")
-    else:
-        # Fallback if env var isn't set (works with normal non-symlink colcon builds)
-        print("Unable to load rviz config.")
-        default_rviz = ""
+    default_rviz = PathJoinSubstitution([pkg_share, "config", "view_config.rviz"])
 
     rviz_config_arg = DeclareLaunchArgument(
         "rviz_config",
         default_value=default_rviz,
-        description="Path to RViz config file (leave empty for default RViz window)",
+        description="Path to installed RViz config file",
     )
 
     robot_description = {

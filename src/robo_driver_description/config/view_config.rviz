@@ -7,8 +7,7 @@ Panels:
         - /Global Options1
         - /Status1
         - /RobotModel1
-        - /RobotModel1/Status1
-      Splitter Ratio: 0.4000000059604645
+      Splitter Ratio: 0.5
     Tree Height: 555
   - Class: rviz_common/Selection
     Name: Selection
@@ -140,7 +139,7 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 3.1059346199035645
+      Distance: 4.956160068511963
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
@@ -155,10 +154,10 @@ Visualization Manager:
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.0303978119045496
+      Pitch: 0.7303979992866516
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz)
-      Yaw: 3.6035797595977783
+      Yaw: 0.8203980326652527
     Saved: ~
 Window Geometry:
   Displays:
