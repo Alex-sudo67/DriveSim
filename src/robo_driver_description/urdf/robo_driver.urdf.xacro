@@ -1,11 +1,11 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="tank_robot">
 
-  <xacro:property name="chassis_len" value="0.40"/>
-  <xacro:property name="chassis_wid" value="0.28"/>
-  <xacro:property name="chassis_hgt" value="0.12"/>
-  <xacro:property name="wheel_radius" value="0.06"/>
-  <xacro:property name="wheel_width" value="0.04"/>
+  <xacro:property name="chassis_len" value="0.1"/>
+  <xacro:property name="chassis_wid" value="0.2"/>
+  <xacro:property name="chassis_hgt" value="0.1"/>
+  <xacro:property name="wheel_radius" value="0.04"/>
+  <xacro:property name="wheel_width" value="0.025"/>
   <xacro:property name="wheel_y" value="0.16"/>
 
   <link name="base_footprint"/>
@@ -20,13 +20,13 @@
     <visual>
       <origin xyz="0 0 ${chassis_hgt/2}" rpy="0 0 0"/>
       <geometry>
-        <box size="${chassis_len} ${chassis_wid} ${chassis_hgt}"/>
+        <mesh filename="package://robo_driver_description/meshes/DriveSim_Base.STL" scale="1 1 1">
       </geometry>
     </visual>
     <collision>
       <origin xyz="0 0 ${chassis_hgt/2}" rpy="0 0 0"/>
       <geometry>
-        <box size="${chassis_len} ${chassis_wid} ${chassis_hgt}"/>
+        <mesh filename="package://robo_driver_description/meshes/DriveSim_Base.STL" scale="1 1 1">
       </geometry>
     </collision>
     <inertial>
@@ -40,13 +40,13 @@
       <visual>
         <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
         <geometry>
-          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+          <mesh filename="package://robo_driver_description/meshes/DriveSim_Wheel.STL" scale="1 1 1">
         </geometry>
       </visual>
       <collision>
         <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
         <geometry>
-          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+          <mesh filename="package://robo_driver_description/meshes/DriveSim_Wheel.STL" scale="1 1 1">
         </geometry>
       </collision>
       <inertial>
